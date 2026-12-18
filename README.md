@@ -14,7 +14,7 @@ Protótipo de um sistema web para reservar salas de estudo de uma biblioteca uni
 - **Reserva:** horários fixos, com limite diário de 3h (grupo) e 2h (individual). Fecha 1h30 antes do horário.
 - **Check-in:** por QR Code ou no balcão, até 15 minutos após o início. Salas de grupo exigem no mínimo 3 pessoas.
 - **Repescagem:** sala não utilizada volta a ficar disponível, com fila de espera.
-- **Advertências:** três no ano suspendem as reservas por 1 semana.
+- **Advertências:** três no ano suspendem as reservas por 2 semanas, na quarta advertência fica suspenso por 4 semanas.
 
 ---
 
