@@ -23,7 +23,7 @@ Este documento registra as atualizações estruturais do projeto e será atualiz
 * **Privacidade:** a view `ocupacao_sala` mostra apenas sala, início, fim e estado, sem revelar quem reservou.
 * **Dados iniciais (`03_dados_iniciais.sql`):** 3 tipos de sala com limite diário (`120` min na individual, `180` min em grupo e multimídia), 37 salas (18 individuais, 16 de grupo e 3 multimídia) e a grade do período letivo.
 
-> ![Modelo lógico](modelo_logico.png)
+> ![Modelo lógico](modelos_bd/modelo_logico.png)
 
 <br>
 
@@ -37,7 +37,7 @@ Este documento registra as atualizações estruturais do projeto e será atualiz
 * **Modelo lógico:** 10 tabelas principais e 7 enums, desenhados no dbdiagram.io.
 * **Auditoria opcional:** o usuário em `registro_acoes` é opcional (`0:1`), para registrar ações automáticas do sistema.
 
-> ![Modelo conceitual](modelo_conceitual.png)
+> ![Modelo conceitual](modelos_bd/modelo_conceitual.png)
 
 <br>
 
