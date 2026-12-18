@@ -32,6 +32,7 @@ CREATE TRIGGER criar_usuario
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.criar_usuario();
 
+
 -- ------------------------------------------------------------
 -- Sessão de funções e permissões
 
@@ -44,6 +45,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
 $$;
 REVOKE ALL ON FUNCTION public.eh_atendente() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.eh_atendente() TO authenticated;
+
 
 -- ----------------------------------------------------------------
 -- Sessão do RLS (Row Level Security) e políticas de leitura:
@@ -60,10 +62,12 @@ ALTER TABLE advertencia              ENABLE ROW LEVEL SECURITY;
 ALTER TABLE registro_acoes           ENABLE ROW LEVEL SECURITY;
 ALTER TABLE horario_funcionamento    ENABLE ROW LEVEL SECURITY;
 
+
 -- Dados públicos para quem está logado
 CREATE POLICY ler_tipo_sala ON tipo_sala FOR SELECT TO authenticated USING (true);
 CREATE POLICY ler_sala ON sala FOR SELECT TO authenticated USING (true);
 CREATE POLICY ler_horario ON horario_funcionamento FOR SELECT TO authenticated USING (true);
+
 
 -- Dados pessoais: o próprio usuário ou o balcão
 CREATE POLICY ler_usuario ON usuario FOR SELECT TO authenticated
@@ -91,12 +95,14 @@ CREATE POLICY ler_advertencia ON advertencia FOR SELECT TO authenticated
 CREATE POLICY ler_registro_acoes ON registro_acoes FOR SELECT TO authenticated
   USING (public.eh_atendente());
 
--- Ocupação das salas sem revelar quem reservou.
+
+-- Ocupação das salas sem revelar quem reservou
 -- A view roda com as permissões do dono de propósito, ou seja, ela expõe só colunas seguras
 CREATE VIEW ocupacao_sala AS
   SELECT sala_id, inicio, fim, estado
   FROM reserva
   WHERE estado NOT IN ('cancelada', 'expirada', 'encerrada');
+
 
 -- ------------------------------------------------------- 
 -- Sessão de permissões de leitura para o front-end:

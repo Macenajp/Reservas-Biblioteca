@@ -1,7 +1,9 @@
 CREATE EXTENSION IF NOT EXISTS btree_gist;  -- preciso para bloquear reservas sobrepostas
 
+
 -- ---------------------------------------------------------------- 
 -- Sessão dos estados das salas e tipos:
+
 
 CREATE TYPE perfil_usuario AS ENUM ('aluno', 'balcao', 'admin');
 
@@ -29,6 +31,7 @@ CREATE TYPE tipo_periodo_funcionamento AS ENUM ('letivo', 'ferias', 'recesso', '
 
 -- -------------------------------------------------------------
 -- Sessão dos cadastros:
+
 
 CREATE TABLE usuario (
   id            uuid PRIMARY KEY REFERENCES auth.users (id),
@@ -125,6 +128,7 @@ CREATE UNIQUE INDEX fila_ativa_unica ON fila (usuario_id, tipo_sala_id, horario_
 CREATE INDEX fila_ordem_idx ON fila (tipo_sala_id, horario_desejado, criado_em)
   WHERE estado = 'aguardando';
 
+
 -- ----------------------------------------------- 
 -- Sessão de notificações e punições:
 
@@ -157,6 +161,7 @@ CREATE TABLE advertencia (
 );
 -- Contagem das advertências válidas do ano, por usuário.
 CREATE INDEX advertencia_validas_idx ON advertencia (usuario_id, criada_em) WHERE anulada_em IS NULL;
+
 
 -- -------------------------------------------------
 -- Sessão de auditoria e calendário:
