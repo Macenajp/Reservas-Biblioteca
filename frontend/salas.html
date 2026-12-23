@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reservas Biblioteca · Salas agora</title>
+    <meta
+      name="description"
+      content="Página inicial do protótipo de reserva de salas de estudo de biblioteca universitária. Mostra disponibilidade em tempo real, mapa esquemático por andar, filtros por tipo e horários livres de hoje."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/salas.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <a class="marca" href="salas.html">
+          <span class="logotipo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" />
+              <path d="M4 19V5" />
+            </svg>
+          </span>
+          Reservas Biblioteca
+        </a>
+
+        <nav class="navegacao" aria-label="Principal">
+          <a href="salas.html" aria-current="page">Início</a>
+          <a href="minhasReservas.html">Minhas reservas</a>
+        </nav>
+
+        <div class="acoes-usuario">
+          <button
+            class="botao-icone"
+            id="botao-notificacoes"
+            type="button"
+            aria-label="Notificações, 2 não lidas"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="painel-notificacoes"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0" />
+            </svg>
+            <span class="contador" id="contador-nao-lidas" aria-hidden="true">2</span>
+          </button>
+
+          <button
+            class="avatar"
+            id="botao-perfil"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Menu do perfil"
+          >
+            A
+          </button>
+
+          <div
+            class="painel-notificacoes"
+            id="painel-notificacoes"
+            role="dialog"
+            aria-labelledby="titulo-notificacoes"
+            tabindex="-1"
+            hidden
+          >
+            <div class="notificacoes-cabecalho">
+              <h2 id="titulo-notificacoes">Notificações</h2>
+              <button class="botao-marcar-lidas" id="botao-marcar-lidas" type="button">
+                Marcar todas como lidas
+              </button>
+            </div>
+            <ul class="lista-notificacoes" id="lista-notificacoes" aria-live="polite"></ul>
+            <p class="notificacoes-rodape">Notificações simuladas do protótipo.</p>
+          </div>
+
+          <div class="menu-perfil" id="menu-perfil" hidden>
+            <p>aluno@pucpr.edu.br</p>
+            <a href="perfil.html">Meu perfil</a>
+            <a href="minhasReservas.html#advertencias">Minhas advertências</a>
+            <button type="button" data-acao="sair">Sair</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container painel">
+      <section class="area-filtros" aria-labelledby="titulo-salas">
+        <h2 id="titulo-salas">Salas agora</h2>
+        <p class="resumo-livres" id="resumo-livres"></p>
+        <div class="filtros-tipo" id="filtros-tipo" role="group" aria-label="Filtrar por tipo de sala"></div>
+        <button class="botao-limpar" id="botao-limpar" type="button" hidden>Limpar filtro</button>
+        <button class="botao-principal" id="botao-reservar" type="button">Fazer reserva</button>
+      </section>
+
+      <section class="cartao area-mapa" aria-label="Mapa de salas">
+        <div class="mapa-cabecalho">
+          <div class="abas" id="abas-andar" role="tablist" aria-label="Andar">
+            <button role="tab" type="button" data-andar="3">3º andar</button>
+            <button role="tab" type="button" data-andar="2">2º andar</button>
+          </div>
+          <div class="legenda" id="legenda"></div>
+        </div>
+        <div class="aviso-fechada" id="aviso-fechada" role="status" hidden></div>
+        <div class="mapa-salas" id="mapa-salas"></div>
+        <div class="mapa-rodape">
+          <span id="tempo-atualizacao"></span> ·
+          <button type="button" id="botao-atualizar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5" />
+            </svg>
+            Atualizar
+          </button>
+        </div>
+      </section>
+
+      <section class="cartao area-status" aria-labelledby="titulo-status">
+        <h3 id="titulo-status">Status da biblioteca</h3>
+        <div id="status-biblioteca"></div>
+        <p>Seg–Sex: 07:00 às 22:55 (reservas até 22:00)</p>
+        <p>Sáb: 09:00 às 12:55 (reservas até 12:00)</p>
+      </section>
+
+      <section class="cartao area-horarios" aria-labelledby="titulo-horarios">
+        <h3 id="titulo-horarios">Horários livres hoje</h3>
+        <p class="filtro-horarios" id="filtro-horarios"></p>
+        <div id="horarios"></div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-colunas">
+        <div>
+          <h3>Horário de funcionamento</h3>
+          <p>Seg–Sex: 07h às 22h55 (reservas até 22h)</p>
+          <p>Sáb: 09h às 12h55 (reservas até 12h)</p>
+          <p>Fuso de Brasília</p>
+        </div>
+        <div>
+          <h3>Regras e acessos</h3>
+          <div class="links-rodape">
+            <button type="button" id="botao-regras">Ler regras do projeto</button>
+            <a href="dashboardBalcao.html">Painel do balcão</a>
+            <a href="index.html">Tela de login</a>
+          </div>
+        </div>
+        <div>
+          <h3>Reservas Biblioteca</h3>
+          <p>
+            Protótipo independente de estudo e portfólio. Não é um sistema oficial da PUCPR e usa
+            dados simulados.
+          </p>
+        </div>
+        <div>
+          <h3>Código-fonte</h3>
+          <a href="https://github.com/Macenajp/Reservas-Biblioteca" target="_blank" rel="noopener">
+            github.com/Macenajp/Reservas-Biblioteca
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="dialogo-regras" aria-labelledby="titulo-regras">
+      <h3 id="titulo-regras">Regras de uso</h3>
+      <ul>
+        <li>Limite diário de 2h para salas individuais.</li>
+        <li>Limite diário de 3h compartilhadas entre salas de grupo e multimídia.</li>
+        <li>Tolerância de 15 minutos após o início da reserva.</li>
+        <li>A chave é retirada no balcão da biblioteca.</li>
+      </ul>
+      <button class="botao-principal" type="button" id="botao-entendi">Entendi</button>
+    </dialog>
+
+    <div class="notificacao" id="notificacao" role="status" aria-live="polite"></div>
+
+    <script src="js/comum.js"></script>
+    <script src="js/salasAoVivo.js"></script>
+  </body>
+</html>

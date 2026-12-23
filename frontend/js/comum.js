@@ -1,12 +1,12 @@
 (() => {
   const ROTAS = {
-    inicio: 'index.html',
+    inicio: 'salas.html',
     fazerReserva: 'fazerReservas.html',
     minhasReservas: 'minhasReservas.html',
     advertencias: 'minhasReservas.html#advertencias',
     perfil: 'perfil.html',
     balcao: 'dashboardBalcao.html',
-    login: 'login.html',
+    login: 'index.html',
   };
 
   const CHAVE_EMAIL = 'reservas_usuario_email';
@@ -119,11 +119,23 @@
     return `${CHAVE_NOTIFICACOES_LIDAS}:${email.trim().toLowerCase()}`;
   }
 
-  function sairDaConta() {
+  function limparSessao() {
     const chaveNotif = chaveNotificacoesDoUsuario();
     removerArmazenamento(CHAVE_EMAIL);
     removerArmazenamento(CHAVE_NOTIFICACOES_LIDAS);
     removerArmazenamento(chaveNotif);
+  }
+
+  function exigirLogin() {
+    if (!lerArmazenamento(CHAVE_EMAIL)) {
+      window.location.replace(ROTAS.login);
+      return false;
+    }
+    return true;
+  }
+
+  function sairDaConta() {
+    limparSessao();
     window.location.href = ROTAS.login;
   }
 
@@ -169,6 +181,10 @@
 
   /* ----- Cabeçalho compartilhado (perfil e notificações) ----- */
   function iniciarCabecalho() {
+    if (!exigirLogin()) {
+      return { definirMenuPerfil: () => {}, definirPainelNotificacoes: () => {} };
+    }
+
     const botaoPerfil = porId('botao-perfil');
     const menuPerfil = porId('menu-perfil');
     const botaoNotificacoes = porId('botao-notificacoes');
@@ -315,6 +331,8 @@
     obterEmailUsuario,
     salvarEmailUsuario,
     ehAtendente,
+    exigirLogin,
+    limparSessao,
     sairDaConta,
     criarLinkReserva,
     obterHorarioBase,

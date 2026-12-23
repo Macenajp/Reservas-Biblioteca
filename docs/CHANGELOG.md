@@ -3,6 +3,15 @@
 Este documento registra as atualizações estruturais do projeto e será atualizado regularmente, conforme novos detalhes e conteúdos forem adicionados.
 
 ---
+## [v0.4.1] - Ajuste de Rotas e Melhoria na Proteção
+
+* **Deploy do protótipo:** front-end estático publicado no Netlify a partir da pasta `frontend/`.
+* **Login como página inicial:** `login.html` renomeado para `index.html` e *Salas agora* movida para `salas.html`, com todos os links internos e rotas em `js/comum.js` atualizados.
+* **Proteção de acesso simulada:** adicionadas `exigirLogin()` e `limparSessao()` em `js/comum.js` e `js/dashboardBalcao.js`, corrigindo o redirecionamento após o login e bloqueando acesso direto sem sessão.
+
+<br>
+
+
 ---
 ## [v0.4] - Protótipo do Front-end
 
