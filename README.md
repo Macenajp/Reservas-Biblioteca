@@ -5,6 +5,7 @@
 Protótipo de um sistema web para reservar salas de estudo de uma biblioteca universitária. A ideia surgiu de um problema tão simples que parece ter sido deixado de lado, apesar do alto impacto que ela pode gerar devido à grande demanda dos alunos, que é justamente: sair de um bloco distante sem saber se há alguma sala de estudos livre.
 
 É um projeto pessoal, de estudo e portfólio. **Não é um sistema oficial da PUCPR**, não se integra ao Pergamum e usa apenas dados fictícios.
+Confira a interface aqui: reservas-biblioteca.netlify.app
 
 ---
 
