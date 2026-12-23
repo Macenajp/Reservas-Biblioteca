@@ -2,7 +2,7 @@
 
 ## 📑 | Descrição
 
-Protótipo de um sistema web para reservar salas de estudo de uma biblioteca universitária. A ideia surgiu de um problema tão simples que parecee ter sido deixado de lado, apesar do alto impacto que ela pode gerar devido à grande demanda dos alunos, que é justamente: sair de um bloco distante sem saber se há alguma sala de estudos livre.
+Protótipo de um sistema web para reservar salas de estudo de uma biblioteca universitária. A ideia surgiu de um problema tão simples que parece ter sido deixado de lado, apesar do alto impacto que ela pode gerar devido à grande demanda dos alunos, que é justamente: sair de um bloco distante sem saber se há alguma sala de estudos livre.
 
 É um projeto pessoal, de estudo e portfólio. **Não é um sistema oficial da PUCPR**, não se integra ao Pergamum e usa apenas dados fictícios.
 
@@ -20,10 +20,19 @@ Protótipo de um sistema web para reservar salas de estudo de uma biblioteca uni
 
 ## 💻 | Tecnologias
 
-| Camada | Ferramentas |
-| --- | --- |
-| Front-end | React, TypeScript, Vite |
-| Back-end | Python, FastAPI |
-| Banco e login | Supabase (PostgreSQL e Auth) |
-| Tarefas agendadas | pg_cron |
-| Testes e CI | Pytest, GitHub Actions |
+### Em uso no momento
+
+| Camada | Ferramentas | Uso atual |
+| --- | --- | --- |
+| Banco de dados e login | Supabase (PostgreSQL, Auth e RLS) | Esquema de tabelas, trava contra sobreposição, políticas de leitura e login por código (OTP) |
+| Envio de e-mails | Brevo (SMTP) | Envio do código de acesso de 6 dígitos em português (plano gratuito, até 300/dia) |
+
+### Previstas para as próximas fases
+
+| Camada | Ferramentas | Papel previsto |
+| --- | --- | --- |
+| Front-end | React, TypeScript, Vite | Interface web responsiva (login, painel de salas e balcão) |
+| Back-end | Python, FastAPI | API e regras de negócio (reservas, limites, quórum e auditoria) |
+| Tarefas agendadas | pg_cron | Expiração automática de reservas e abertura da repescagem |
+| Notificações | PWA com Web Push | Alertas no celular sobre confirmação, fila e devolução |
+| Testes e CI | Pytest, GitHub Actions | Testes automatizados das regras de negócio a cada envio de código |

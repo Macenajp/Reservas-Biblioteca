@@ -3,6 +3,18 @@
 Este documento registra as atualizações estruturais do projeto e será atualizado regularmente, conforme novos detalhes e conteúdos forem adicionados.
 
 ---
+---
+## [v0.4] - Protótipo do Front-end
+
+* **Telas implementadas:** `login.html`, `index.html`, `fazerReservas.html`, `minhasReservas.html`, `perfil.html` e `dashboardBalcao.html` em HTML, CSS e JS puro com dados simulados.
+* **Identidade visual e responsividade:** tema claro avermelhado no painel, login em vinho profundo, estilos compartilhados em `css/style.css` e adaptação mobile-first.
+* **Fluxos e regras simuladas:** login OTP sem senha, mapa esquemático das 37 salas por andar, alocação automática pela menor sala livre, blocos de 1h, repescagem e bloqueio de salas no balcão.
+* **Base compartilhada (`js/comum.js`):** centralização de rotas, sessão simulada, cabeçalho e persistência do estado das notificações entre páginas.
+
+<br>
+
+
+---
 ## [v0.3.2] - Login por Código e Ambiente Local
  
 * **SMTP com Brevo:** conta criada no plano gratuito (até 300 e-mails por dia, sem domínio próprio) e conectada ao Supabase, com remetente `Reservas Biblioteca`. O servidor de e-mail padrão do Supabase impede a edição dos modelos e limita os envios.
@@ -10,6 +22,7 @@ Este documento registra as atualizações estruturais do projeto e será atualiz
 * **Novo padrão de chaves do Supabase:** o projeto passou a usar `sb_publishable_` (front-end, protegida por RLS) e `sb_secret_` (somente no back-end, fora do Git), antes que as chaves antigas (`anon` e `service_role`) sejam descontinuadas.
 * **Variáveis de ambiente:** `backend/.env` e `backend/.env.example` configurados com `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SECRET_KEY`.
 * **Validação das travas:** testes em *Authentication → Users* confirmaram o bloqueio de e-mails `@gmail.com` e a aceitação de `@pucpr.edu.br`, com criação automática do perfil em `public.usuario`.
+* **Teste de sobreposição (`BEGIN ... ROLLBACK`):** validações no *SQL Editor* confirmaram o bloqueio de reservas sobrepostas na mesma sala (erro `23P01` em `reserva_sem_sobreposicao`) e a liberação de horários consecutivos ou cancelados, mantendo `public.reserva` vazia após o `ROLLBACK`. 
  
 <br>
 

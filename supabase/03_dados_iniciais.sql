@@ -1,5 +1,5 @@
 -- Dados fictícios para desenvolvimento. A quantidade de salas e seus tipos conferem com a realidade.
--- Obs.: O horário de funcionamento real da bilioteca durante a semana é das 07:00 até às 22:55 e aos sábados das 09:00 até às 12:55.
+-- Obs.: O horário de funcionamento real da biblioteca durante a semana é das 07:00 até às 22:55 e aos sábados das 09:00 até às 12:55.
 
 INSERT INTO dominio_permitido (dominio) VALUES ('pucpr.edu.br');
 

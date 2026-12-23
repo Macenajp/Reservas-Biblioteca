@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reservas Biblioteca · Balcão</title>
+    <meta
+      name="description"
+      content="Painel de balcão para atendentes do protótipo de reserva de salas de estudo de biblioteca universitária. Controle de chaves, repescagem e bloqueio de salas."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/dashboardBalcao.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="aplicativo">
+      <aside class="menu-lateral">
+        <a class="marca" href="index.html">
+          <span class="logotipo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" />
+              <path d="M4 19V5" />
+            </svg>
+          </span>
+          Balcão
+        </a>
+
+        <nav class="navegacao" id="navegacao" aria-label="Balcão"></nav>
+
+        <div class="rodape-menu">
+          <a class="botao-voltar" href="index.html">← Voltar ao início</a>
+          <button class="botao-voltar" type="button" data-acao="sair">Sair da conta</button>
+          <div class="usuario"><b>Atendente do balcão</b>balcao@pucpr.edu.br</div>
+          <p>
+            Protótipo independente de estudo e portfólio. Não é um sistema oficial da PUCPR e usa
+            dados simulados.
+          </p>
+        </div>
+      </aside>
+
+      <main class="conteudo">
+        <div class="cabecalho">
+          <h1 id="titulo-pagina"></h1>
+          <span class="relogio" id="relogio"></span>
+        </div>
+
+        <div class="aviso-simulacao" id="aviso-simulacao" hidden></div>
+
+        <section id="painel-do-dia">
+          <div class="resumo" id="resumo"></div>
+          <div class="cartao">
+            <h2>Reservas de hoje</h2>
+            <div class="filtros">
+              <label>
+                <span class="texto-ajuda rotulo-filtro">Situação</span>
+                <select class="campo" id="filtro-situacao">
+                  <option value="todas">Todas</option>
+                  <option value="aguardando">Aguardando retirada</option>
+                  <option value="emUso">Em uso</option>
+                  <option value="encerradas">Encerradas</option>
+                </select>
+              </label>
+              <label>
+                <span class="texto-ajuda rotulo-filtro">Buscar por código ou sala</span>
+                <input class="campo" id="busca" type="search" placeholder="Ex.: R-4101 ou G05" />
+              </label>
+            </div>
+            <div class="rolagem-tabela">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reserva</th>
+                    <th>Sala</th>
+                    <th>Horário</th>
+                    <th>Situação</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="linhas-reservas"></tbody>
+              </table>
+            </div>
+            <p class="texto-ajuda margem-superior">
+              Tolerância de 15 minutos após o início. Apenas o balcão visualiza quem está em cada
+              sala (entre alunos as reservas são anônimas); neste protótipo com dados simulados, a
+              lista exibe somente o código da reserva.
+            </p>
+          </div>
+        </section>
+
+        <section id="repescagem" hidden>
+          <div class="grade-duas-colunas">
+            <form class="cartao" id="formulario-reserva" novalidate>
+              <h2>Nova reserva no balcão</h2>
+              <label class="rotulo" id="rotulo-tipo">Tipo de sala</label>
+              <div class="seletor-tipo" id="seletor-tipo" role="group" aria-labelledby="rotulo-tipo"></div>
+
+              <label class="rotulo" for="sala-escolhida">Sala livre</label>
+              <select class="campo" id="sala-escolhida"></select>
+
+              <label class="rotulo" for="duracao">Duração</label>
+              <select class="campo" id="duracao"></select>
+
+              <label class="rotulo" for="numero-pessoas">Número de pessoas</label>
+              <input class="campo" id="numero-pessoas" type="number" inputmode="numeric" value="1" />
+
+              <label class="rotulo" for="matricula">Identificação (matrícula)</label>
+              <input class="campo" id="matricula" inputmode="numeric" autocomplete="off" placeholder="Somente números" />
+              <p class="texto-ajuda">Usada só para registrar a retirada no balcão; nunca é exibida para outros alunos.</p>
+
+              <div class="alerta-erro" id="alerta-erro" role="alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l10 18H2z" />
+                  <path d="M12 10v5M12 18h.01" />
+                </svg>
+                <span></span>
+              </div>
+
+              <button class="botao-principal" type="submit">Registrar e entregar chave</button>
+            </form>
+
+            <div class="cartao">
+              <h2>Salas livres agora</h2>
+              <div id="salas-livres"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bloqueio-salas" hidden>
+          <div class="grade-duas-colunas grade-bloqueio">
+            <div class="cartao">
+              <h2>Selecione uma sala</h2>
+              <div id="mapa-salas"></div>
+            </div>
+            <div class="cartao" id="painel-sala"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="notificacao" id="notificacao" role="status" aria-live="polite"></div>
+
+    <script src="js/comum.js"></script>
+    <script src="js/dashboardBalcao.js"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reservas Biblioteca · Meu perfil</title>
+    <meta
+      name="description"
+      content="Tela de perfil do protótipo de reserva de salas de estudo de biblioteca universitária. Mostra e-mail institucional, perfil de acesso, resumo diário e saída."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/perfil.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <a class="marca" href="index.html">
+          <span class="logotipo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" />
+              <path d="M4 19V5" />
+            </svg>
+          </span>
+          Reservas Biblioteca
+        </a>
+
+        <nav class="navegacao" aria-label="Principal">
+          <a href="index.html">Início</a>
+          <a href="minhasReservas.html">Minhas reservas</a>
+        </nav>
+
+        <div class="acoes-usuario">
+          <button
+            class="botao-icone"
+            id="botao-notificacoes"
+            type="button"
+            aria-label="Notificações, 2 não lidas"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="painel-notificacoes"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0" />
+            </svg>
+            <span class="contador" id="contador-nao-lidas" aria-hidden="true">2</span>
+          </button>
+
+          <button
+            class="avatar"
+            id="botao-perfil"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Menu do perfil"
+          >
+            A
+          </button>
+
+          <div
+            class="painel-notificacoes"
+            id="painel-notificacoes"
+            role="dialog"
+            aria-labelledby="titulo-notificacoes"
+            tabindex="-1"
+            hidden
+          >
+            <div class="notificacoes-cabecalho">
+              <h2 id="titulo-notificacoes">Notificações</h2>
+              <button class="botao-marcar-lidas" id="botao-marcar-lidas" type="button">
+                Marcar todas como lidas
+              </button>
+            </div>
+            <ul class="lista-notificacoes" id="lista-notificacoes" aria-live="polite"></ul>
+            <p class="notificacoes-rodape">Notificações simuladas do protótipo.</p>
+          </div>
+
+          <div class="menu-perfil" id="menu-perfil" hidden>
+            <p>aluno@pucpr.edu.br</p>
+            <a href="perfil.html" aria-current="page">Meu perfil</a>
+            <a href="minhasReservas.html#advertencias">Minhas advertências</a>
+            <button type="button" data-acao="sair">Sair</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container pagina">
+      <div class="coluna">
+        <a class="botao-voltar" href="index.html">← Voltar para Salas agora</a>
+        <h1>Meu perfil</h1>
+
+        <section class="cartao identificacao" aria-label="Identificação">
+          <div class="avatar-grande" id="avatar-grande" aria-hidden="true">A</div>
+          <div>
+            <b id="perfil-email-cabecalho">aluno@pucpr.edu.br</b>
+            <span class="etiqueta" id="perfil-etiqueta">Aluno</span>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <h2>Dados da conta</h2>
+          <dl>
+            <div>
+              <dt>E-mail institucional</dt>
+              <dd id="perfil-email-dados">aluno@pucpr.edu.br</dd>
+            </div>
+            <div>
+              <dt>Perfil de acesso</dt>
+              <dd id="perfil-acesso">Aluno</dd>
+            </div>
+            <div>
+              <dt>Forma de acesso</dt>
+              <dd>Código de 6 dígitos por e-mail</dd>
+            </div>
+            <div>
+              <dt>Fuso horário</dt>
+              <dd>Brasília (GMT−3)</dd>
+            </div>
+          </dl>
+          <p class="texto-ajuda">
+            Esses dados vêm do seu e-mail institucional e não podem ser editados aqui. Seu e-mail
+            nunca é exibido para outras pessoas nas salas ou nas listas.
+          </p>
+        </section>
+
+        <section class="cartao">
+          <h2>Resumo de hoje</h2>
+          <div class="resumo">
+            <div><b>3</b><span>Reservas em andamento ou próximas</span></div>
+            <div><b>1h</b><span>Saldo em salas individuais</span></div>
+            <div><b>1</b><span>Advertência registrada</span></div>
+          </div>
+          <a class="botao-link" href="minhasReservas.html">
+            Ver minhas reservas e advertências
+          </a>
+        </section>
+
+        <button class="botao-sair" id="botao-sair" type="button" data-acao="sair">Sair da conta</button>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        Protótipo independente de estudo e portfólio · Não é um sistema oficial da PUCPR e usa dados
+        simulados.
+      </div>
+    </footer>
+
+    <div class="notificacao" id="notificacao" role="status" aria-live="polite"></div>
+
+    <script src="js/comum.js"></script>
+    <script src="js/perfil.js"></script>
+  </body>
+</html>

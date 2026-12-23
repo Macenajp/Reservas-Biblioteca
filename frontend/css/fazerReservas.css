@@ -1,0 +1,368 @@
+/* ===== Estrutura da página ===== */
+.grade-reserva {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.subtitulo {
+  color: var(--cor-texto-secundario);
+  margin: 2px 0 20px;
+}
+
+/* ===== Fluxo de etapas ===== */
+.etapas {
+  display: grid;
+  gap: 16px;
+}
+
+.etapa {
+  transition: opacity 0.25s;
+}
+
+.etapa[data-inativa] {
+  opacity: 0.5;
+}
+
+.titulo-etapa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.numero-etapa {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.etapa.concluida .numero-etapa {
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+}
+
+/* ===== Seleção de tipo, horário e sala ===== */
+.grade-tipos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.opcao-tipo {
+  text-align: left;
+  background: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 2px;
+}
+
+.opcao-tipo:hover {
+  border-color: var(--cor-primaria);
+}
+
+.opcao-tipo[aria-pressed='true'],
+.opcao-horario[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+.opcao-tipo b {
+  font-size: 16px;
+}
+
+.opcao-tipo .salas-disponiveis {
+  font-weight: 600;
+  color: var(--cor-primaria);
+  font-size: 15px;
+}
+
+.opcao-tipo .descricao-tipo {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.grade-horarios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.opcao-horario {
+  text-align: left;
+  background: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 1px;
+}
+
+.opcao-horario:hover:not(:disabled) {
+  border-color: var(--cor-primaria);
+}
+
+.opcao-horario b {
+  font-size: 15px;
+}
+
+.opcao-horario span {
+  font-size: 13px;
+  color: var(--cor-livre-texto);
+  font-weight: 500;
+}
+
+.opcao-horario:disabled {
+  background: var(--cor-aviso-fundo);
+  border-color: var(--cor-aviso-borda);
+  cursor: not-allowed;
+}
+
+.opcao-horario:disabled span {
+  color: var(--cor-aviso-texto);
+}
+
+.linha-campos {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.rotulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo {
+  height: 44px;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--cor-superficie);
+  min-width: 160px;
+}
+
+.saldo-diario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cor-fundo);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.saldo-diario b {
+  color: var(--cor-texto);
+}
+
+.linha-campos-topo {
+  margin-top: 0;
+}
+
+.alocacao-automatica {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--cor-borda);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.alocacao-automatica svg {
+  margin-top: 2px;
+  color: var(--cor-primaria);
+}
+
+.alocacao-automatica b {
+  color: var(--cor-texto);
+}
+
+.alocacao-automatica.alocacao-definida {
+  border-color: var(--cor-livre);
+  background: var(--cor-livre-fundo);
+  color: var(--cor-livre-texto);
+}
+
+.alocacao-automatica.alocacao-definida svg,
+.alocacao-automatica.alocacao-definida b {
+  color: var(--cor-livre-texto);
+}
+
+.alocacao-automatica.alocacao-indisponivel {
+  border-color: var(--cor-ocupada);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+.alocacao-automatica.alocacao-indisponivel svg,
+.alocacao-automatica.alocacao-indisponivel b {
+  color: var(--cor-erro-texto);
+}
+
+.contador-pessoas {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cor-superficie);
+}
+
+.contador-pessoas button {
+  width: 44px;
+  height: 42px;
+  border: 0;
+  background: var(--cor-superficie);
+  font-size: 20px;
+}
+
+.contador-pessoas button:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.contador-pessoas output {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== Resumo e confirmação ===== */
+.lateral {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.lateral .botao-principal {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+dl {
+  display: grid;
+  gap: 8px;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 8px;
+}
+
+dt {
+  color: var(--cor-texto-secundario);
+}
+
+dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.dica-confirmacao {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.regras {
+  padding-left: 18px;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.confirmacao {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.confirmacao h2 {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+
+.confirmacao .icone-sucesso {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--cor-livre-fundo);
+  color: var(--cor-livre);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+}
+
+.confirmacao dl {
+  text-align: left;
+  margin: 20px 0;
+}
+
+.confirmacao .botoes-confirmacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.confirmacao .botao-principal {
+  width: 100%;
+  height: 48px;
+  margin-top: 0;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1023px) {
+  .grade-reserva {
+    grid-template-columns: 1fr;
+  }
+
+  .lateral {
+    position: static;
+  }
+
+  .grade-horarios {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .grade-tipos {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-horarios {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .confirmacao .botoes-confirmacao {
+    grid-template-columns: 1fr;
+  }
+}

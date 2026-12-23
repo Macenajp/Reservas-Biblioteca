@@ -1,0 +1,141 @@
+/* ===== Estrutura ===== */
+.coluna {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.coluna .botao-voltar {
+  margin-bottom: 0;
+  justify-self: start;
+}
+
+/* ===== Identificação e dados ===== */
+.identificacao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar-grande {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 700;
+  flex: none;
+}
+
+.identificacao b {
+  font-size: 18px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-top: 6px;
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+dl {
+  display: grid;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+dl div:last-child {
+  border-bottom: 0;
+}
+
+dt {
+  color: var(--cor-texto-secundario);
+}
+
+dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.coluna .texto-ajuda {
+  margin-top: 12px;
+}
+
+/* ===== Resumo e ações ===== */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.resumo div {
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.resumo b {
+  font-size: 24px;
+  display: block;
+  line-height: 1.1;
+}
+
+.resumo span {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.botao-link {
+  display: inline-block;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 12px;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.botao-sair {
+  height: 46px;
+  border: 1.5px solid var(--cor-primaria);
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.botao-sair:hover {
+  background: var(--cor-primaria-clara);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 767px) {
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .identificacao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

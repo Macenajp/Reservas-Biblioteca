@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reservas Biblioteca · Minhas reservas</title>
+    <meta
+      name="description"
+      content="Tela Minhas reservas do protótipo de biblioteca universitária. Lista reservas em andamento e histórico, cancelamento com confirmação, limites diários e advertências."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/minhasReservas.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <a class="marca" href="index.html">
+          <span class="logotipo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" />
+              <path d="M4 19V5" />
+            </svg>
+          </span>
+          Reservas Biblioteca
+        </a>
+
+        <nav class="navegacao" aria-label="Principal">
+          <a href="index.html">Início</a>
+          <a href="minhasReservas.html" aria-current="page">Minhas reservas</a>
+        </nav>
+
+        <div class="acoes-usuario">
+          <button
+            class="botao-icone"
+            id="botao-notificacoes"
+            type="button"
+            aria-label="Notificações, 2 não lidas"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="painel-notificacoes"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0" />
+            </svg>
+            <span class="contador" id="contador-nao-lidas" aria-hidden="true">2</span>
+          </button>
+
+          <button
+            class="avatar"
+            id="botao-perfil"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Menu do perfil"
+          >
+            A
+          </button>
+
+          <div
+            class="painel-notificacoes"
+            id="painel-notificacoes"
+            role="dialog"
+            aria-labelledby="titulo-notificacoes"
+            tabindex="-1"
+            hidden
+          >
+            <div class="notificacoes-cabecalho">
+              <h2 id="titulo-notificacoes">Notificações</h2>
+              <button class="botao-marcar-lidas" id="botao-marcar-lidas" type="button">
+                Marcar todas como lidas
+              </button>
+            </div>
+            <ul class="lista-notificacoes" id="lista-notificacoes" aria-live="polite"></ul>
+            <p class="notificacoes-rodape">Notificações simuladas do protótipo.</p>
+          </div>
+
+          <div class="menu-perfil" id="menu-perfil" hidden>
+            <p>aluno@pucpr.edu.br</p>
+            <a href="perfil.html">Meu perfil</a>
+            <button type="button" id="botao-advertencias">Minhas advertências</button>
+            <button type="button" data-acao="sair">Sair</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container pagina">
+      <div class="cabecalho-pagina">
+        <h1>Minhas reservas</h1>
+        <a class="botao-principal" href="fazerReservas.html">Fazer reserva</a>
+      </div>
+
+      <div class="aviso-simulacao" id="aviso-simulacao" hidden></div>
+
+      <div class="grade-reservas">
+        <section class="cartao" aria-label="Lista de reservas">
+          <div class="abas" id="abas" role="tablist" aria-label="Filtro de reservas">
+            <button role="tab" type="button" data-aba="atuais" id="aba-atuais"></button>
+            <button role="tab" type="button" data-aba="historico" id="aba-historico"></button>
+          </div>
+          <div class="lista-reservas" id="lista-reservas" role="tabpanel"></div>
+        </section>
+
+        <aside class="lateral">
+          <section class="cartao">
+            <h2>Seus limites de hoje</h2>
+            <div id="limites"></div>
+            <p class="texto-ajuda margem-superior">
+              Horários no fuso de Brasília. Reservas canceladas devolvem o saldo.
+            </p>
+          </section>
+
+          <section class="cartao" id="cartao-advertencias" tabindex="-1">
+            <h2>Minhas advertências</h2>
+            <div id="lista-advertencias"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        Protótipo independente de estudo e portfólio · Não é um sistema oficial da PUCPR e usa dados
+        simulados.
+      </div>
+    </footer>
+
+    <dialog id="dialogo-cancelamento" aria-labelledby="titulo-dialogo">
+      <h3 id="titulo-dialogo">Cancelar esta reserva?</h3>
+      <p id="texto-dialogo"></p>
+      <div class="botoes-dialogo">
+        <button class="botao-principal botao-secundario" type="button" id="botao-manter">
+          Manter reserva
+        </button>
+        <button class="botao-cancelar" type="button" id="botao-confirmar-cancelamento">
+          Cancelar reserva
+        </button>
+      </div>
+    </dialog>
+
+    <div class="notificacao" id="notificacao" role="status" aria-live="polite"></div>
+
+    <script src="js/comum.js"></script>
+    <script src="js/minhasReservas.js"></script>
+  </body>
+</html>

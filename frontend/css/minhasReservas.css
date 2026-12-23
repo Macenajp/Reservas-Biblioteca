@@ -1,0 +1,264 @@
+/* ===== Estrutura da página ===== */
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.grade-reservas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lateral {
+  display: grid;
+  gap: 16px;
+}
+
+.cabecalho-pagina .botao-principal {
+  height: 44px;
+}
+
+/* ===== Lista e cartões de reserva ===== */
+.abas {
+  display: flex;
+  gap: 4px;
+  background: var(--cor-fundo);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 16px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.abas button {
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.abas button[aria-selected='true'] {
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(36, 25, 29, 0.12);
+}
+
+.lista-reservas {
+  display: grid;
+  gap: 12px;
+}
+
+.reserva {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.selo-sala {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.selo-sala small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.reserva h3 {
+  font-size: 15px;
+}
+
+.dados-reserva {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 2px;
+}
+
+.detalhe-reserva {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  display: block;
+}
+
+.botao-cancelar {
+  border: 1.5px solid var(--cor-perigo);
+  background: var(--cor-superficie);
+  color: var(--cor-ocupada-texto);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.botao-cancelar:hover {
+  background: var(--cor-ocupada-fundo);
+}
+
+.lista-vazia {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.lista-vazia .botao-principal {
+  height: 44px;
+  margin-top: 12px;
+}
+
+/* ===== Limites e advertências ===== */
+.limite {
+  margin-bottom: 14px;
+}
+
+.limite:last-of-type {
+  margin-bottom: 0;
+}
+
+.limite-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.limite b {
+  font-weight: 600;
+}
+
+.barra {
+  height: 10px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  background: var(--cor-primaria);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.advertencia {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--cor-reservada-fundo);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.advertencia svg {
+  color: var(--cor-reservada);
+  margin-top: 1px;
+}
+
+.advertencia b {
+  display: block;
+  font-size: 14px;
+}
+
+.sem-advertencias {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--cor-livre-fundo);
+  color: var(--cor-livre-texto);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+/* ===== Diálogo de cancelamento ===== */
+dialog p {
+  margin: 8px 0 20px;
+  color: var(--cor-texto-secundario);
+}
+
+.botoes-dialogo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.botoes-dialogo .botao-principal {
+  width: 100%;
+  height: 44px;
+}
+
+.botoes-dialogo .botao-cancelar {
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--cor-perigo);
+  color: var(--cor-superficie);
+  border-color: var(--cor-perigo);
+}
+
+.botoes-dialogo .botao-cancelar:hover {
+  background: var(--cor-perigo-escura);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1023px) {
+  .grade-reservas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .reserva {
+    grid-template-columns: auto 1fr;
+  }
+
+  .reserva > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .reserva .botao-cancelar {
+    width: 100%;
+  }
+
+  .botoes-dialogo {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,451 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* ===== Variáveis ===== */
+:root {
+  /* Cores de superfície */
+  --cor-fundo: #4b0e24;
+  --cor-cartao: #7a1237;
+  --cor-botao: #4b0e24;
+  --cor-botao-hover: #360819;
+
+  /* Cores de texto e destaque */
+  --cor-branco: #ffffff;
+  --cor-texto-suave: #f5d6e0;
+  --cor-texto-campo: #24191d;
+  --cor-placeholder: #8c7a81;
+  --cor-destaque: #a77bff;
+  --cor-foco: #ffd479;
+
+  /* Cores de feedback */
+  --cor-erro-fundo: #fff1f2;
+  --cor-erro-texto: #881337;
+
+  /* Tipografia */
+  --fonte-principal: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Reset e estilos básicos ===== */
+html {
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--cor-fundo);
+  color: var(--cor-branco);
+  font-family: var(--fonte-principal);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* ===== Layout principal ===== */
+.cartao-login {
+  width: 100%;
+  max-width: 880px;
+  margin: auto 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 16px;
+  background: var(--cor-cartao);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Painel lateral ===== */
+.painel-lateral {
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--cor-fundo);
+  border-radius: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.icone-marca {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--cor-cartao);
+  border-radius: 10px;
+}
+
+.selo-prototipo {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  border: 1px solid rgba(245, 214, 224, 0.5);
+  border-radius: 999px;
+}
+
+.descricao-sistema {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.lista-beneficios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.lista-beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.lista-beneficios svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--cor-destaque);
+}
+
+/* ===== Etapas do formulário ===== */
+.area-etapas {
+  padding: 24px 28px 24px 16px;
+  display: grid;
+  align-items: center;
+}
+
+.etapa {
+  grid-area: 1 / 1;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.etapa[data-state='out-left'] {
+  opacity: 0;
+  transform: translateX(-24px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.etapa[data-state='out-right'] {
+  opacity: 0;
+  transform: translateX(24px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.titulo-login {
+  margin-bottom: 20px;
+}
+
+.subtitulo {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.subtitulo strong {
+  color: var(--cor-branco);
+}
+
+/* ===== Campos e controles ===== */
+.rotulo-campo {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo-entrada {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-branco);
+  color: var(--cor-texto-campo);
+  font: inherit;
+  font-size: 16px;
+}
+
+.campo-entrada::placeholder {
+  color: var(--cor-placeholder);
+}
+
+.grupo-codigo {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.grupo-codigo .campo-entrada {
+  padding: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.botao-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-botao);
+  color: var(--cor-branco);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.botao-principal:hover:not(:disabled) {
+  background: var(--cor-botao-hover);
+}
+
+.botao-principal:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.texto-auxiliar {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+.linha-acoes-codigo {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.botao-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.botao-link:disabled {
+  text-decoration: none;
+  cursor: default;
+  opacity: 0.85;
+}
+
+.botao-voltar {
+  display: block;
+  margin: 16px auto 0;
+  font-size: 13px;
+  color: var(--cor-branco);
+}
+
+.nota-spam {
+  margin: 20px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Alertas e avisos ===== */
+.alerta-erro,
+.aviso-sessao {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.alerta-erro {
+  display: none;
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+.alerta-erro.visivel {
+  display: flex;
+}
+
+.aviso-sessao {
+  display: flex;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cor-texto-suave);
+}
+
+.aviso-sessao[hidden] {
+  display: none;
+}
+
+.alerta-erro svg,
+.aviso-sessao svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ===== Etapa de sucesso ===== */
+.etapa-sucesso {
+  text-align: center;
+}
+
+.etapa-sucesso .subtitulo {
+  margin-bottom: 20px;
+}
+
+.etapa-sucesso .botao-principal {
+  margin-top: 0;
+}
+
+.icone-sucesso {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  background: var(--cor-fundo);
+  border-radius: 50%;
+}
+
+.icone-sucesso svg {
+  color: var(--cor-destaque);
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  width: 100%;
+  margin: 20px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  opacity: 0.8;
+}
+
+/* ===== Utilitários e animações ===== */
+.animacao-erro {
+  animation: tremer 0.35s;
+}
+
+@keyframes tremer {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* ===== Responsividade e acessibilidade ===== */
+@media (max-width: 767px) {
+  body {
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cartao-login {
+    margin: 0 0 auto;
+  }
+
+  .cartao-login {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .painel-lateral {
+    padding: 14px 16px;
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .descricao-sistema,
+  .lista-beneficios {
+    display: none;
+  }
+
+  .area-etapas {
+    padding: 12px 8px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .subtitulo {
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapa {
+    transition: opacity 0.01s;
+  }
+
+  .animacao-erro {
+    animation: none;
+  }
+}
