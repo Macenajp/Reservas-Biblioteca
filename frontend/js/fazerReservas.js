@@ -46,8 +46,8 @@
   const capacidadesMultimidia = [6, 8, 10];
 
   const limitesDiarios = { individual: 120, grupo: 180 };
-  const usoInicial = { individual: 0, grupo: 60 };
-
+  const usoInicial = { individual: 60, grupo: 120 };
+  
   const icones = {
     confirmado:
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',

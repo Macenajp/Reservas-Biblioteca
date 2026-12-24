@@ -3,10 +3,14 @@
     porId,
     doisDigitos,
     formatarDuracao,
+    obterEmailUsuario,
     obterHorarioBase,
     mostrarNotificacao,
+    exigirLogin,
     sairDaConta,
   } = window.App;
+
+  if (!exigirLogin()) return;
 
   const duracoesGrupo = [60, 120, 180];
   const tiposSala = {
@@ -73,7 +77,8 @@
   }
 
   const minutosAgora = () => horarioBase.minutos + (Date.now() - instanteInicial) / 60000;
-  /* Sábado encerra às 12:00; nos demais dias, às 22:00 */
+  /* Sábado funciona 09:00–12:00; nos demais dias, 07:00–22:00 */
+  const aberturaDoDia = () => (horarioBase.diaSemana === 6 ? 540 : 420);
   const limiteDoDia = () => (horarioBase.diaSemana === 6 ? 720 : 1320);
   const buscarSala = (id) => salas.find((sala) => sala.id === id);
   const salasLivres = (tipo) =>
@@ -93,7 +98,7 @@
 
   /* ----- Dados simulados ----- */
   function criarReserva(sala, situacao, inicio, duracao, repescagem = false) {
-    reservas.push({
+    reservas.push({ 
       codigo: 'R-' + proximoNumero++,
       sala: sala.id,
       tipo: sala.tipo,
@@ -115,31 +120,46 @@
       mapaInicial[tipo].split('').forEach((letra, indice) => {
         const situacao = situacaoPorLetra[letra];
         const motivo = situacao === 'bloqueada' ? (tipo === 'I' ? 'Manutenção' : 'Limpeza') : '';
-        salas.push({ id: tipo + doisDigitos(indice + 1), tipo, situacao, motivo, capacidadeMax: capacidadeDaSala(tipo, indice) });
+        salas.push({
+          id: tipo + doisDigitos(indice + 1),
+          tipo,
+          situacao,
+          motivo,
+          capacidadeMax: capacidadeDaSala(tipo, indice),
+        });
       });
     });
 
-    const agora = Math.floor(horarioBase.minutos / 5) * 5;
-    const atrasosAguardando = [-18, -9, 20, 50];
-    const atrasosEmUso = [-70, -40, -100, -25, -55, -85, -30, -110];
+    const abertura = aberturaDoDia();
+    const limite = limiteDoDia();
+    const horaAtual = Math.floor(horarioBase.minutos / 60) * 60;
+
+    function ajustarBloco(inicioDesejado, duracaoDesejada) {
+      const inicio = Math.max(abertura, Math.min(limite - 60, inicioDesejado));
+      const duracao = Math.min(duracaoDesejada, limite - inicio);
+      return { inicio, duracao };
+    }
+
+    const deslocamentosAguardando = [-60, 0, 60, 120];
+    const deslocamentosEmUso = [-60, -60, -120, 0, -60, -120, 0, -60];
 
     salas.forEach((sala) => {
       if (sala.situacao === 'reservada') {
-        criarReserva(sala, 'aguardando', agora + atrasosAguardando.shift(), 60);
+        const bloco = ajustarBloco(horaAtual + deslocamentosAguardando.shift(), 60);
+        criarReserva(sala, 'aguardando', bloco.inicio, bloco.duracao);
       }
       if (sala.situacao === 'ocupada') {
-        criarReserva(
-          sala,
-          'emUso',
-          agora + atrasosEmUso.shift(),
+        const bloco = ajustarBloco(
+          horaAtual + deslocamentosEmUso.shift(),
           sala.tipo === 'I' ? 120 : 180,
         );
+        criarReserva(sala, 'emUso', bloco.inicio, bloco.duracao);
       }
     });
 
-    criarReserva(salas[0], 'encerrada', agora - 240, 120);
-    criarReserva(salas[18], 'encerrada', agora - 300, 180);
-    criarReserva(salas[2], 'naoCompareceu', agora - 180, 60);
+    if (horaAtual - 240 >= abertura) criarReserva(salas[0], 'encerrada', horaAtual - 240, 120);
+    if (horaAtual - 300 >= abertura) criarReserva(salas[18], 'encerrada', horaAtual - 300, 180);
+    if (horaAtual - 180 >= abertura) criarReserva(salas[2], 'naoCompareceu', horaAtual - 180, 60);
   }
 
   function situacaoAtual(reserva) {
@@ -609,6 +629,9 @@
     atualizarRelogio();
     atualizarTabela();
   }, 30000);
+
+  const emailBalcao = porId('email-balcao');
+  if (emailBalcao) emailBalcao.textContent = obterEmailUsuario();
 
   iniciarDados();
   exibirTela();

@@ -25,7 +25,7 @@
       id: 'notif-chave-4188',
       icone: 'chave',
       titulo: 'Retire a chave no balcão',
-      texto: 'Sala M01 · você tem até 10 minutos de tolerância. Reserva R-4188.',
+      texto: 'Sala M01 · restam 10 minutos da tolerância de 15 min. Reserva R-4188.',
       quando: 'há 3 min',
       naoLida: true,
     },

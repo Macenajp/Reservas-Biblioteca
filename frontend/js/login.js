@@ -1,6 +1,6 @@
 (() => {
-  const { ROTAS, porId, salvarEmailUsuario, ehAtendente } = window.App;
-
+  const { ROTAS, porId, salvarEmailUsuario, limparSessao, ehAtendente } = window.App;
+  
   const DOMINIO_INSTITUCIONAL = '@pucpr.edu.br';
   const CODIGO_PROTOTIPO = '123456';
   const TEMPO_REENVIO_SEGUNDOS = 60;
@@ -281,6 +281,7 @@
   });
 
   botaoSair.addEventListener('click', () => {
+    limparSessao();
     campoEmail.value = '';
     irParaEtapa(0, campoEmail);
   });

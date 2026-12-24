@@ -16,7 +16,7 @@
   --cor-texto-campo: #24191d;
   --cor-placeholder: #8c7a81;
   --cor-destaque: #a77bff;
-  --cor-foco: #ffd479;
+  --cor-foco: #a77bff;
 
   /* Cores de feedback */
   --cor-erro-fundo: #fff1f2;
@@ -347,6 +347,14 @@ h2 {
   margin-top: 1px;
 }
 
+.aviso-prototipo {
+  margin-top: -8px;
+}
+
+.aviso-prototipo strong {
+  color: var(--cor-branco);
+}
+
 /* ===== Etapa de sucesso ===== */
 .etapa-sucesso {
   text-align: center;
@@ -408,9 +416,6 @@ h2 {
 
   .cartao-login {
     margin: 0 0 auto;
-  }
-
-  .cartao-login {
     grid-template-columns: 1fr;
     padding: 12px;
     gap: 12px;

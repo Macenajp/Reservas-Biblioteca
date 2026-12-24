@@ -70,8 +70,15 @@
   function iniciar() {
     horarioBase = obterHorarioBase();
     instanteInicial = Date.now();
-    const agora = Math.floor(horarioBase.minutos / 5) * 5;
-    const proximoInicio = (Math.ceil(agora / 60) + 2) * 60;
+
+    const abertura = horarioBase.diaSemana === 6 ? 540 : 420;
+    const limite = horarioBase.diaSemana === 6 ? 720 : 1320;
+    const horaAtual = Math.floor(horarioBase.minutos / 60) * 60;
+    const horaValida = (minutos) => Math.max(abertura, Math.min(limite - 60, minutos));
+
+    const inicioAtual = horaValida(horaAtual);
+    const proximoInicio = horaValida(horaAtual + 120);
+
     const criar = (codigo, sala, situacao, diasAtras, inicio, fim) => ({
       codigo,
       sala,
@@ -82,8 +89,8 @@
     });
 
     reservas = [
-      criar('R-4189', 'I07', 'emUso', 0, agora - 40, agora + 20),
-      criar('R-4188', 'M01', 'aguardando', 0, agora - 5, agora + 55),
+      criar('R-4189', 'I07', 'emUso', 0, inicioAtual, inicioAtual + 60),
+      criar('R-4188', 'M01', 'aguardando', 0, inicioAtual, inicioAtual + 60),
       criar('R-4190', 'G04', 'aguardando', 0, proximoInicio, proximoInicio + 60),
       criar('R-4151', 'G09', 'naoCompareceu', 1, 1080, 1200),
       criar('R-4120', 'I03', 'encerrada', 1, 840, 960),
