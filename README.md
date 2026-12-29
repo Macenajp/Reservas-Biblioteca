@@ -10,7 +10,7 @@ Confira a interface publicada aqui: [Reservas Biblioteca (Netlify)](https://rese
 
 ---
 
-## 🧪 | Como testar:
+## 🧪 | Como testar
 
 O front-end publicado na Netlify usa dados simulados para demonstrar os fluxos antes da integração com o back-end:
 
@@ -44,11 +44,11 @@ O front-end publicado na Netlify usa dados simulados para demonstrar os fluxos a
 
 | Camada | Ferramentas | Papel previsto |
 | --- | --- | --- |
-| Front-end | React, TypeScript, Vite | Interface web responsiva (login, painel de salas e balcão) |
-| Back-end | Python, FastAPI | API e regras de negócio (reservas, limites, quórum e auditoria) |
-| Tarefas agendadas | pg_cron | Expiração automática de reservas e abertura da repescagem |
+| Front-end | React, TypeScript, Vite | Faz login OTP direto no Supabase Auth, lê salas/ocupação via RLS (`sb_publishable_`) e chama o Spring Boot enviando o JWT nas ações de escrita |
+| Back-end | Java, Spring Boot | Valida o JWT, aplica regras de negócio e grava no PostgreSQL via JDBC |
+| Tarefas agendadas | `pg_cron` | Expiração automática de reservas e abertura da repescagem |
 | Notificações | PWA com Web Push | Alertas no celular sobre confirmação, fila e devolução |
-| Testes e CI | Pytest, GitHub Actions | Testes automatizados das regras de negócio a cada envio de código |
+| Testes e CI | JUnit 5, GitHub Actions | Testes automatizados das regras de negócio a cada envio de código |
 
 ---
 

@@ -3,6 +3,15 @@
 Este documento registra as atualizações estruturais do projeto e será atualizado regularmente, conforme novos detalhes e conteúdos forem adicionados.
 
 ---
+## [v0.4.2] - Definição da Stack do Back-end para Java (Spring Boot)
+
+* **Troca de stack do back-end:** alterada a tecnologia prevista para a API de Python (FastAPI / Pytest) para **Java 21 (Spring Boot / JUnit 5)** antes do início da implementação da Fase 2, sem impacto no código já produzido.
+* **Integração mantida com o Supabase:** toda a estrutura já criada no Supabase (11 tabelas, view `ocupacao_sala`, trava `23P01`, políticas de RLS, `pg_cron` e login OTP via Brevo) permanece inalterada. A API em Spring Boot validará o JWT do Supabase Auth (via OAuth2 Resource Server / JWKS) e realizará escritas diretamente no PostgreSQL via JDBC (Pooler do Supabase).
+* **Documentação:** O roadmap interno do projeto (v2.7) foi atualizado e alinhado com as tecnologias previstas no `docs/README.md`.
+
+<br>
+
+---
 ## [v0.4.1] - Ajuste de Rotas e Melhoria na Proteção
 
 * **Deploy do protótipo:** front-end estático publicado no Netlify a partir da pasta `frontend/`.
